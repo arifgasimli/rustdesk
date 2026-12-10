@@ -1868,6 +1868,7 @@ pub fn cm_get_clients_length() -> usize {
 pub fn main_init(app_dir: String, custom_client_config: String) {
     initialize(&app_dir, &custom_client_config);
     crate::keyboard::shortcuts::reload_from_config();
+    crate::keyboard::remap::reload_from_config();
 }
 
 pub fn main_device_id(id: String) {
@@ -2399,6 +2400,7 @@ pub fn main_init_input_source() -> SyncReturn<()> {
 
 pub fn main_reload_keyboard_shortcuts() -> SyncReturn<()> {
     crate::keyboard::shortcuts::reload_from_config();
+    crate::keyboard::remap::reload_from_config();
     SyncReturn(())
 }
 

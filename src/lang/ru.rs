@@ -834,5 +834,15 @@ pub static ref T: std::collections::HashMap<&'static str, &'static str> =
         ("Enable Unicode input", "Включить ввод Unicode"),
         ("unicode-input-tip", "Перехватывать текст Unicode, отправляемый такими инструментами, как KeePassXC Auto-Type. Требуется источник ввода 1."),
         ("Remote terminal access requires an active desktop session", "Для удалённого доступа к терминалу нужен активный сеанс рабочего стола"),
+        ("Key remapping", "Переназначение клавиш"),
+        ("Enable key remapping in remote session", "Переназначать клавиши в удалённом сеансе"),
+        ("No key mappings", "Нет переназначенных клавиш"),
+        ("Add key mapping", "Добавить переназначение"),
+        ("Key", "Клавиша"),
+        ("Sends", "Отправляет"),
+        ("Press a key...", "Нажмите клавишу..."),
+        ("Not set", "Не задано"),
+        ("This key cannot be mapped", "Эту клавишу нельзя переназначить"),
+        ("The keys are the same", "Клавиши совпадают"),
     ].iter().cloned().collect();
 }

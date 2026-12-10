@@ -80,6 +80,7 @@ lazy_static::lazy_static! {
     };
 }
 
+pub mod remap;
 pub mod shortcuts;
 
 pub mod client {
@@ -380,6 +381,10 @@ pub mod client {
             return;
         }
 
+        // Key remap runs after the shortcut intercept, on the physical key.
+        let remapped = remap::remap_event(event);
+        let event = remapped.as_ref().unwrap_or(event);
+
         let keyboard_mode = get_keyboard_mode_enum(keyboard_mode);
         if is_long_press(&event) {
             return;
@@ -414,6 +419,10 @@ pub mod client {
         }
         #[cfg(not(feature = "flutter"))]
         let _ = session_id;
+
+        // Key remap runs after the shortcut intercept, on the physical key.
+        let remapped = remap::remap_event(event);
+        let event = remapped.as_ref().unwrap_or(event);
 
         let keyboard_mode = get_keyboard_mode_enum(keyboard_mode);
         if is_long_press(&event) {

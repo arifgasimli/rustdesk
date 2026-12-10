@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hbb/common.dart';
 import 'package:flutter_hbb/common/widgets/audio_input.dart';
+import 'package:flutter_hbb/common/widgets/key_remap.dart';
 import 'package:flutter_hbb/common/widgets/setting_widgets.dart';
 import 'package:flutter_hbb/consts.dart';
 import 'package:flutter_hbb/desktop/pages/desktop_home_page.dart';
@@ -424,6 +425,7 @@ class _GeneralState extends State<_General> {
         if (!isWeb) WaylandCard(),
         other(),
         if (!bind.isIncomingOnly()) keyboardShortcuts(),
+        if (!bind.isIncomingOnly()) keyRemap(),
       ],
     ).marginOnly(bottom: _kListViewBottomMargin);
   }
@@ -464,6 +466,12 @@ class _GeneralState extends State<_General> {
         ],
       ]);
     });
+  }
+
+  Widget keyRemap() {
+    return _Card(title: 'Key remapping', children: [
+      const KeyRemapSettings().marginOnly(left: _kCheckBoxLeftMargin),
+    ]);
   }
 
   Widget theme() {
